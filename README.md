@@ -2,6 +2,16 @@
 
 校园招聘代码考核实现。项目完整覆盖实时评论墙的登录、协作、持久化与权限要求，并补充账号注册、评论回复、删除和取消点赞等交互能力。
 
+## 界面预览
+
+### 登录与注册
+
+![登录与注册界面](docs/screenshots/login.png)
+
+### 实时评论墙
+
+![实时评论墙界面](docs/screenshots/comment-wall.png)
+
 ## 已实现
 
 - 快捷选择已有账号，或使用姓名密码登录
@@ -27,13 +37,20 @@
 ## 环境要求
 
 - Node.js 22.5 或更高版本（推荐 Node.js 24）
-- pnpm 11 或更高版本（当前开发环境已提供）
+- npm 10 或更高版本；也可以使用 pnpm 11+
 
 ## 本地运行
 
 ```powershell
 pnpm install
 pnpm run dev
+```
+
+如果没有安装 pnpm，可以直接使用 npm：
+
+```powershell
+npm install
+npm run dev
 ```
 
 浏览器访问 `http://localhost:5173`。
@@ -48,7 +65,33 @@ pnpm run build
 pnpm start
 ```
 
+使用 npm 的等价命令：
+
+```powershell
+npm install
+npm run build
+npm start
+```
+
 浏览器访问 `http://localhost:3001`。数据库会自动创建在 `data/comment-wall.db`。
+
+## Docker 一键部署
+
+已经安装 Docker Desktop 的环境可以直接执行：
+
+```powershell
+docker compose up --build -d
+```
+
+浏览器访问 `http://localhost:3001`。评论、账号和互动数据保存在 Docker 命名卷 `comment-wall-data` 中，重启容器不会丢失。
+
+停止服务：
+
+```powershell
+docker compose down
+```
+
+如需同时删除持久化数据，可执行 `docker compose down -v`。
 
 ## 操作说明
 

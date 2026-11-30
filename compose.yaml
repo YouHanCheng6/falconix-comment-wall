@@ -1,0 +1,11 @@
+services:
+  comment-wall:
+    build: .
+    ports:
+      - "3001:3001"
+    volumes:
+      - comment-wall-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  comment-wall-data:

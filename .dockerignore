@@ -1,0 +1,10 @@
+.git
+node_modules
+dist
+dist-server
+data
+logs
+tmp
+__MACOSX
+*.pdf
+*.fig
