@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-server/
+data/*.db*
+logs/
+.DS_Store
+tmp/
+__MACOSX/
+鹰眼智能2027校园招聘代码考核题目：实时评论墙.pdf
+Figma-Prototype-Real-time-Comment-Wall_Falconix_Campus2026.fig
