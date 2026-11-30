@@ -39,25 +39,9 @@
 - Node.js 22.5 或更高版本（推荐 Node.js 24）
 - npm 10 或更高版本；也可以使用 pnpm 11+
 
-## 本地运行
+## 推荐运行方式（评审与部署）
 
-```powershell
-pnpm install
-pnpm run dev
-```
-
-如果没有安装 pnpm，可以直接使用 npm：
-
-```powershell
-npm install
-npm run dev
-```
-
-浏览器访问 `http://localhost:5173`。
-
-可以打开两个不同浏览器或一个普通窗口加一个无痕窗口，选择不同身份，演示实时同步。
-
-## 生产构建
+这是提交考核后推荐使用的启动方式。前端和后端由同一个服务提供，统一访问 `3001` 端口。
 
 ```powershell
 pnpm install
@@ -65,7 +49,7 @@ pnpm run build
 pnpm start
 ```
 
-使用 npm 的等价命令：
+如果没有安装 pnpm，可以直接使用 npm：
 
 ```powershell
 npm install
@@ -73,7 +57,35 @@ npm run build
 npm start
 ```
 
-浏览器访问 `http://localhost:3001`。数据库会自动创建在 `data/comment-wall.db`。
+启动成功后访问：`http://localhost:3001`
+
+SQLite 数据库会在首次启动时自动创建于 `data/comment-wall.db`。
+
+可以打开两个不同浏览器或一个普通窗口加一个无痕窗口，选择不同身份，演示实时同步。
+
+## 开发调试模式
+
+以下方式仅用于修改代码时的热更新调试，不是最终部署地址：
+
+```powershell
+pnpm install
+pnpm run dev
+```
+
+使用 npm：
+
+```powershell
+npm install
+npm run dev
+```
+
+开发模式下：
+
+- 前端开发服务器：`http://localhost:5173`
+- 后端及实时通信服务：`http://localhost:3001`
+- 浏览器应访问 `http://localhost:5173`
+
+Vite 会自动将接口和 WebSocket 请求代理到后端。生产部署时不使用 `5173` 端口。
 
 ## 可选部署方式：Docker
 
