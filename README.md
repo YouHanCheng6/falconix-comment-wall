@@ -75,9 +75,9 @@ npm start
 
 浏览器访问 `http://localhost:3001`。数据库会自动创建在 `data/comment-wall.db`。
 
-## Docker 一键部署
+## 可选部署方式：Docker
 
-已经安装 Docker Desktop 的环境可以直接执行：
+Docker 不是运行本项目的必要条件。已经安装并启动 Docker Desktop 的环境，可以使用以下方式一键部署：
 
 ```powershell
 docker compose up --build -d
